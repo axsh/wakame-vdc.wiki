@@ -31,7 +31,7 @@ static web page to show.  The steps for other combinations are
 similar, but differ in subtle ways that will be documented later.
 
 
-#### Step 1: Install an OS into a bootable disk or directory structure 
+#### Step 1: Install an OS into a bootable disk or directory structure
 
 For OpenVZ, specialized techniques are required to install an OS, so
 the recommended procedure is to use one of the *precreated templates*
@@ -95,10 +95,9 @@ additional specialization based on
 on-the-fly while starting an instance, and scripts can read it from a
 special file at `/metadata/user-data`.
 
-    [root@localhost /]# cd /etc
-    [root@localhost etc]# wget https://raw.githubusercontent.com/axsh/wakame-vdc/master/wakame-init/rhel/6/wakame-init
-    [root@localhost etc]# chmod +x wakame-init
-    [root@localhost etc]# echo '/etc/wakame-init' >>rc.local
+    curl -o /etc/yum.repos.d/wakame-vdc.repo -R https://raw.githubusercontent.com/axsh/wakame-vdc/master/rpmbuild/wakame-vdc.repo
+
+    yum install -y wakame-init
 
 ##### Clear shell history:
 
